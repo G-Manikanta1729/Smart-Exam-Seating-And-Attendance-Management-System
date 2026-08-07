@@ -69,7 +69,7 @@ export const getStudentDashboard = (req, res) => {
         JOIN rooms r ON r.id = sa.room_id
         WHERE sa.student_id = $1
           AND e.exam_date = CURRENT_DATE
-          AND sa.is_deleted = FALSE
+          AND sa.is_deleted = 0
       `;
 
       db.query(todayExamSql, [studentId], (err, todayExamResult) => {
@@ -113,7 +113,7 @@ export const getStudentDashboard = (req, res) => {
             JOIN rooms r ON r.id = sa.room_id
             WHERE sa.student_id = $1
               AND e.exam_date > CURRENT_DATE
-              AND sa.is_deleted = FALSE
+              AND sa.is_deleted = 0
             ORDER BY e.exam_date
           `;
 
@@ -177,7 +177,7 @@ export const getStudentNotifications = (req, res) => {
     JOIN exams e ON e.id = sa.exam_id
     JOIN rooms r ON r.id = sa.room_id
     WHERE sa.student_id = $1
-      AND sa.is_deleted = FALSE
+      AND sa.is_deleted = 0
     ORDER BY e.exam_date DESC
   `;
 
